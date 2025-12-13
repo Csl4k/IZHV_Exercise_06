@@ -6,6 +6,7 @@ using UnityEngine;
 /// <summary> Helper behavior which manages the debug UI. </summary>
 public class DebugMenuUI : MonoBehaviour
 {
+    public GameObject player;
 #region Editor
 
     [ Header("Global") ]
@@ -95,7 +96,7 @@ public class DebugMenuUI : MonoBehaviour
             // BeginVertical starts a vertical group, while BeginHorizontal a horizontal one.
             GUILayout.BeginVertical();
             {
-                
+
                 /*
                  * Task 3b: The Cheat
                  *
@@ -137,11 +138,51 @@ public class DebugMenuUI : MonoBehaviour
                     if (GUI.changed)
                     { InventoryManager.Instance.availableCurrency = currency; }
                  */
-                
-                
-                
-                
-                
+
+                GUILayout.BeginHorizontal();
+                {
+                    GUILayout.Label("Currency: ", GUILayout.Width(WINDOW_DIMENSION.x / 4.0f));
+                    var currency = InventoryManager.Instance.availableCurrency;
+                    currency = (int)GUILayout.HorizontalSlider(currency, 0.0f, 1000.0f,
+                        GUILayout.ExpandWidth(true));
+                    if (GUI.changed)
+                    { InventoryManager.Instance.availableCurrency = currency; }
+                }
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                {
+                    GUILayout.Label("Volume: ", GUILayout.Width(WINDOW_DIMENSION.x / 4.0f));
+
+                    var volume = AudioListener.volume * 100;
+                    volume = (int)GUILayout.HorizontalSlider(volume, 0.0f, 100.0f, GUILayout.ExpandWidth(true));
+
+                    if (GUI.changed)
+                    {
+                        AudioListener.volume = volume / 100;
+                    }
+
+                    if (GUILayout.Button("M", GUILayout.Width(30)))
+                    {
+                        AudioListener.volume = 0;
+                    }
+                }
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                {
+                    if (GUILayout.Button("Spawn 10 Items", GUILayout.Width(WINDOW_DIMENSION.x / 2.0f)))
+                    {
+                        for (int i = 0; i < 10; i++)
+                        {
+                            InventoryManager.Instance.CreateItem();
+                        }
+                    }
+                }
+                GUILayout.EndHorizontal();
+
+
+
                 /*
                  * Task 3c: The Tool
                  *
@@ -164,11 +205,11 @@ public class DebugMenuUI : MonoBehaviour
                  * This task can be considered as completed once all three handles can
                  * be controlled from the Cheat Console.
                  */
-                
-                
-                
-                
-                
+
+
+
+
+
                 // Placing the elements next to each other.
                 GUILayout.BeginHorizontal();
                 {
@@ -196,7 +237,7 @@ public class DebugMenuUI : MonoBehaviour
                     if (GUILayout.Button("Enable\nDummy\nCharacter", 
                         GUILayout.ExpandWidth(true), 
                         GUILayout.ExpandHeight(true)))
-                    { /* Fill the code here! */ }
+                    { GameManager.Instance.TogglePlayerCharacter(); }
                 }
                 GUILayout.EndHorizontal();
                 // Do not forget to end each group in the correct order!
